@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Dummy Iframe</title>
+  <style>
+    body { margin:0; font-family:sans-serif; }
+    .demo { padding:20px; }
+  </style>
+</head>
+<body>
+  <div class="demo">
+    <h2>Dummy Iframe Content</h2>
+    <button onclick="start()">Start Session</button>
+    <button onclick="end()">End Session</button>
+  </div>
+
+  <script>
+    function start() {
+      parent.postMessage({ type: "sessionStarted", height: 650 }, "*");
+    }
+
+    function end() {
+      parent.postMessage({ type: "sessionEnded", height: 250 }, "*");
+    }
+
+    // On load, send initial height
+    parent.postMessage({ type: "iframeReady", height: document.body.scrollHeight }, "*");
+  </script>
+</body>
+</html>
